@@ -1,10 +1,9 @@
 {
   "name": "football-vercel-backend",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "description": "League manager API and static UI backed by Supabase Postgres",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "SUPABASE_URL=http://127.0.0.1:54321 SUPABASE_SERVICE_ROLE_KEY=test-local-only node --test \"test/**/*.test.js\""
   },
   "keywords": [],
   "author": "",

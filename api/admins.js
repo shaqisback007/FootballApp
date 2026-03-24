@@ -1,21 +1,10 @@
 const bcrypt = require("bcryptjs");
 const { supabase } = require("./_supabase");
-
-function getUser(req) {
-  try {
-    const auth = req.headers.authorization;
-    return JSON.parse(Buffer.from(auth.split(" ")[1], "base64").toString());
-  } catch {
-    return null;
-  }
-}
+const { requireAdmin } = require("./_auth");
 
 module.exports = async function handler(req, res) {
   if (req.method !== "POST") return res.status(405).end();
-
-  const user = getUser(req);
-  if (!user || !user.isAdmin)
-    return res.status(403).json({ error: "Admin only" });
+  if (!requireAdmin(req, res)) return;
 
   const { username, password } = req.body;
   if (!username || !password)

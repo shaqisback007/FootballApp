@@ -1,0 +1,8 @@
+# Local / CLI defaults. Link a remote project: supabase link --project-ref <ref>
+# Push migrations to cloud: supabase db push
+
+[api]
+enabled = true
+
+[db]
+major_version = 17

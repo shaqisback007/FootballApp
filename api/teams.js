@@ -1,17 +1,8 @@
 const { supabase } = require("./_supabase");
-
-function getUser(req) {
-  try {
-    return JSON.parse(
-      Buffer.from(req.headers.authorization.split(" ")[1], "base64").toString()
-    );
-  } catch {
-    return null;
-  }
-}
+const { getUserFromRequest } = require("./_auth");
 
 module.exports = async function handler(req, res) {
-  const user = getUser(req);
+  const user = getUserFromRequest(req);
   const { tournamentId } = req.query;
 
   // GET
