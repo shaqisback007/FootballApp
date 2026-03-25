@@ -1,8 +1,9 @@
 const bcrypt = require("bcryptjs");
 const { supabase } = require("./_supabase");
 const { requireAdmin } = require("./_auth");
+const { withCors } = require("./_cors");
 
-module.exports = async function handler(req, res) {
+async function handler(req, res) {
   if (req.method !== "POST") return res.status(405).end();
   if (!requireAdmin(req, res)) return;
 
@@ -20,4 +21,6 @@ module.exports = async function handler(req, res) {
 
   if (error) return res.status(500).json({ error: error.message });
   return res.json({ message: "New Admin Created" });
-};
+}
+
+module.exports = withCors(handler);

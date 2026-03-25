@@ -996,6 +996,13 @@
 
       <div id="toast">✅ Action Successful</div>
     </div>
+    <!--
+      Split hosting: set the full backend root before app.js loads.
+      Vercel example: <script>window.__API_BASE__ = "https://your-deployment.vercel.app/api";</script>
+      Supabase Edge Functions example: <script>window.__API_BASE__ = "https://your-project.supabase.co/functions/v1";</script>
+      Leave this unset to use same-origin /api.
+    -->
+    <script>window.__API_BASE__ = "https://snedhwkdcpsxmohbzcwi.supabase.co/functions/v1";</script>
     <script src="app.js"></script>
   </body>
 </html>

@@ -3,7 +3,9 @@
   "version": "1.0.0",
   "description": "League manager API and static UI backed by Supabase Postgres",
   "scripts": {
-    "test": "SUPABASE_URL=http://127.0.0.1:54321 SUPABASE_SERVICE_ROLE_KEY=test-local-only node --test \"test/**/*.test.js\""
+    "test": "SUPABASE_URL=http://127.0.0.1:54321 SUPABASE_SERVICE_ROLE_KEY=test-local-only AUTH_TOKEN_SECRET=test-auth-secret node --test \"test/**/*.test.js\"",
+    "test:e2e": "playwright test",
+    "test:e2e:ui": "playwright test --ui"
   },
   "keywords": [],
   "author": "",
@@ -11,5 +13,10 @@
   "dependencies": {
     "@supabase/supabase-js": "^2.89.0",
     "bcryptjs": "^3.0.3"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.51.0",
+    "serve": "^14.2.4",
+    "supabase": "^2.84.0"
   }
 }

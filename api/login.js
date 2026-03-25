@@ -1,5 +1,7 @@
 const bcrypt = require("bcryptjs");
 const { supabase: defaultClient } = require("./_supabase");
+const { withCors } = require("./_cors");
+const { createAuthToken } = require("../lib/authToken");
 
 function createLoginHandler(client = defaultClient) {
   return async (req, res) => {
@@ -19,17 +21,15 @@ function createLoginHandler(client = defaultClient) {
     if (!user || !bcrypt.compareSync(password, user.password))
       return res.status(401).json({ error: "Invalid credentials" });
 
-    const token = Buffer.from(
-      JSON.stringify({
-        userId: user.id,
-        username: user.username,
-        isAdmin: user.is_admin,
-      })
-    ).toString("base64");
+    const token = createAuthToken({
+      userId: user.id,
+      username: user.username,
+      isAdmin: user.is_admin,
+    });
 
     res.json({ token });
   };
 }
 
-module.exports = createLoginHandler();
+module.exports = withCors(createLoginHandler());
 module.exports.createLoginHandler = createLoginHandler;

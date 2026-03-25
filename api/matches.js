@@ -1,5 +1,6 @@
 const { supabase: defaultDb } = require("./_supabase");
 const { requireAdmin } = require("./_auth");
+const { withCors } = require("./_cors");
 
 function createMatchesHandler(db = defaultDb) {
   return async function handler(req, res) {
@@ -171,5 +172,5 @@ function createMatchesHandler(db = defaultDb) {
   };
 }
 
-module.exports = createMatchesHandler();
+module.exports = withCors(createMatchesHandler());
 module.exports.createMatchesHandler = createMatchesHandler;

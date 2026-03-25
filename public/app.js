@@ -1,4 +1,26 @@
-const API = "/api";
+function resolveApiBase() {
+  if (typeof window === "undefined") return "/api";
+  const raw = window.__API_BASE__;
+  if (raw == null || String(raw).trim() === "") return "/api";
+  const base = String(raw).replace(/\/+$/, "");
+  if (base.endsWith("/api") || base.endsWith("/functions/v1")) return base;
+  return `${base}/api`;
+}
+
+function decodeTokenPayload(rawToken) {
+  if (!rawToken) return null;
+
+  try {
+    const segment = rawToken.includes(".") ? rawToken.split(".")[0] : rawToken;
+    const normalized = segment.replace(/-/g, "+").replace(/_/g, "/");
+    const padded = normalized + "=".repeat((4 - (normalized.length % 4)) % 4);
+    return JSON.parse(atob(padded));
+  } catch {
+    return null;
+  }
+}
+
+const API = resolveApiBase();
 let token = localStorage.getItem("token");
 let isAdmin = false;
 let activeTournamentId = null;
@@ -19,21 +41,21 @@ let currentPastList = [];
 
 function init() {
   if (token) {
-    try {
-      const p = JSON.parse(atob(token));
-      if (p.isAdmin) {
-        isAdmin = true;
-        document.getElementById("app-title").textContent =
-          "🏆 LeagueMgr (Admin)";
-        document.getElementById("loginBtn").classList.add("hidden");
-        document.getElementById("logoutBtn").classList.remove("hidden");
-        document.getElementById("fab-add-tourn").classList.remove("hidden");
-        document
-          .getElementById("admin-player-controls")
-          .classList.remove("hidden");
-      }
-    } catch (e) {
+    const p = decodeTokenPayload(token);
+    if (!p) {
       logout();
+      return;
+    }
+    if (p.isAdmin) {
+      isAdmin = true;
+      document.getElementById("app-title").textContent =
+        "🏆 LeagueMgr (Admin)";
+      document.getElementById("loginBtn").classList.add("hidden");
+      document.getElementById("logoutBtn").classList.remove("hidden");
+      document.getElementById("fab-add-tourn").classList.remove("hidden");
+      document
+        .getElementById("admin-player-controls")
+        .classList.remove("hidden");
     }
   }
   loadTournaments();

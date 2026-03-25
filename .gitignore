@@ -4,3 +4,6 @@
 .env.*.local
 .cursor
 node_modules
+playwright-report
+test-results
+supabase/.temp

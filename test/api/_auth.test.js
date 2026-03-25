@@ -5,6 +5,9 @@ const {
   requireAdmin,
 } = require("../../api/_auth");
 const { createMockRes } = require("../helpers/mockRes");
+const { createAuthToken } = require("../../lib/authToken");
+
+process.env.AUTH_TOKEN_SECRET = "test-auth-secret";
 
 describe("_auth", () => {
   it("getUserFromRequest returns null without header", () => {
@@ -13,11 +16,12 @@ describe("_auth", () => {
 
   it("getUserFromRequest decodes bearer payload", () => {
     const payload = { userId: "1", isAdmin: true };
-    const token = Buffer.from(JSON.stringify(payload)).toString("base64");
+    const token = createAuthToken(payload);
     const user = getUserFromRequest({
       headers: { authorization: `Bearer ${token}` },
     });
-    assert.deepEqual(user, payload);
+    assert.equal(user.userId, payload.userId);
+    assert.equal(user.isAdmin, payload.isAdmin);
   });
 
   it("requireAdmin sends 403 when not admin", () => {
@@ -33,9 +37,7 @@ describe("_auth", () => {
 
   it("requireAdmin returns user when admin", () => {
     const res = createMockRes();
-    const token = Buffer.from(
-      JSON.stringify({ isAdmin: true, userId: "x" })
-    ).toString("base64");
+    const token = createAuthToken({ isAdmin: true, userId: "x" });
     const user = requireAdmin(
       { headers: { authorization: `Bearer ${token}` } },
       res

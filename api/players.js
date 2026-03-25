@@ -1,7 +1,8 @@
 const { supabase } = require("./_supabase");
 const { getUserFromRequest } = require("./_auth");
+const { withCors } = require("./_cors");
 
-module.exports = async function handler(req, res) {
+async function handler(req, res) {
   const user = getUserFromRequest(req);
 
   // GET: Public - List all players
@@ -34,4 +35,6 @@ module.exports = async function handler(req, res) {
     if (error) return res.status(500).json({ error: error.message });
     return res.json({ message: "Deleted" });
   }
-};
+}
+
+module.exports = withCors(handler);

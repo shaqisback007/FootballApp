@@ -1,6 +1,8 @@
+const { decodeAuthToken } = require("../lib/authToken");
+
 /**
- * Decodes the custom base64 JSON token from Authorization: Bearer <token>.
- * Server-side only; keep SUPABASE_SERVICE_ROLE_KEY off the client.
+ * Decodes and verifies the signed auth token from Authorization: Bearer <token>.
+ * Server-side only; keep AUTH_TOKEN_SECRET and SUPABASE_SERVICE_ROLE_KEY off the client.
  */
 function getUserFromRequest(req) {
   try {
@@ -8,7 +10,7 @@ function getUserFromRequest(req) {
     if (!auth) return null;
     const parts = auth.split(/\s+/);
     if (parts.length < 2 || !parts[1]) return null;
-    return JSON.parse(Buffer.from(parts[1], "base64").toString("utf8"));
+    return decodeAuthToken(parts[1]);
   } catch {
     return null;
   }

@@ -3,6 +3,9 @@ const assert = require("node:assert/strict");
 const bcrypt = require("bcryptjs");
 const { createLoginHandler } = require("../../api/login");
 const { createMockRes } = require("../helpers/mockRes");
+const { decodeAuthToken } = require("../../lib/authToken");
+
+process.env.AUTH_TOKEN_SECRET = "test-auth-secret";
 
 describe("login handler", () => {
   const hash = bcrypt.hashSync("secret", 4);
@@ -55,9 +58,7 @@ describe("login handler", () => {
     );
     assert.equal(res.statusCode, 200);
     assert.ok(res.body.token);
-    const decoded = JSON.parse(
-      Buffer.from(res.body.token, "base64").toString("utf8")
-    );
+    const decoded = decodeAuthToken(res.body.token);
     assert.equal(decoded.username, "alice");
     assert.equal(decoded.isAdmin, true);
   });
