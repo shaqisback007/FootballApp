@@ -31,7 +31,7 @@ The client accepts either a Vercel-style `/api` root or a Supabase Edge Function
 | Approach | Client config | API CORS (`ALLOW_ORIGIN`) |
 |----------|---------------|---------------------------|
 | **Same Vercel project** (recommended) | None — keep default `/api` | Omit — same-origin, no CORS needed |
-| **GitHub Pages + Supabase Edge Functions** | Set `window.__API_BASE__` to `https://snedhwkdcpsxmohbzcwi.supabase.co/functions/v1` | Set to `https://shaqisback007.github.io/FootballApp` |
+| **GitHub Pages + Supabase Edge Functions** | Set `window.__API_BASE__` to `https://snedhwkdcpsxmohbzcwi.supabase.co/functions/v1` | Set to `https://shaqisback007.github.io` |
 
 ## Repository layout
 
@@ -382,7 +382,7 @@ Override the local listen port if `4173` is taken: `PLAYWRIGHT_PORT=5183 npm run
 
 - Host `public/` on GitHub Pages.
 - This branch hardcodes `window.__API_BASE__` to `https://snedhwkdcpsxmohbzcwi.supabase.co/functions/v1` in `public/index.html`.
-- Configure Supabase `ALLOW_ORIGIN` as `https://shaqisback007.github.io/FootballApp`.
+- Configure Supabase `ALLOW_ORIGIN` as `https://shaqisback007.github.io`.
 - Keep the frontend static. No secrets are required in GitHub Pages.
 
 ### Backend
@@ -464,4 +464,4 @@ Verify after deploy:
 - API and auth logic run in Supabase Edge Functions under `https://snedhwkdcpsxmohbzcwi.supabase.co/functions/v1`.
 - Database reads and writes run in Supabase Postgres through those functions.
 - This branch hardcodes the frontend API base to `https://snedhwkdcpsxmohbzcwi.supabase.co/functions/v1`.
-- Set Supabase `ALLOW_ORIGIN` to `https://shaqisback007.github.io/FootballApp` before deploying the backend.
+- Set Supabase `ALLOW_ORIGIN` to `https://shaqisback007.github.io` before deploying the backend.
